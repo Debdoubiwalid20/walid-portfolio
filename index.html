@@ -170,6 +170,17 @@ html:not(.js) .deck-card{position:relative;inset:auto;margin-bottom:.75rem;trans
 .hero .in{position:relative;z-index:1}
 [data-tilt]{will-change:transform}
 @media (prefers-reduced-motion:reduce){[data-tilt]{will-change:auto}}
+/* --- warped dot background + custom cursor --- */
+section.alt{position:relative}
+.warp{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}
+.hero .in,section.alt .in{position:relative;z-index:2}
+html.warp-on .hero,html.warp-on section.alt{background-image:none}
+.cur{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;will-change:transform,width,height}
+.cur-dot{width:7px;height:7px;border-radius:99px;background:var(--accent);box-shadow:0 0 14px color-mix(in srgb,var(--accent) 60%,transparent)}
+.cur-ring{border:1.5px solid color-mix(in srgb,var(--accent) 85%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:99px}
+html.cursor-live .cur{opacity:1}
+@media (hover:hover) and (pointer:fine){html.cursor-live,html.cursor-live *{cursor:none!important}}
+@media (prefers-reduced-motion:reduce){.cur{display:none}}
 </style>
 </head>
 <body>
@@ -180,7 +191,7 @@ html:not(.js) .deck-card{position:relative;inset:auto;margin-bottom:.75rem;trans
 </div></header>
 
 <main id="main">
-<div class="hero" id="top"><canvas id="bg3d" aria-hidden="true"></canvas><div class="in">
+<div class="hero" id="top"><canvas id="bg3d" aria-hidden="true"></canvas><canvas class="warp" aria-hidden="true"></canvas><div class="in">
   <div>
     <p class="code-line" aria-label="Walid Debdoubi"><span aria-hidden="true"><span class="k">const</span> developer = <span class="q">"</span><span id="typed"></span><span class="caret"></span><span class="q">"</span><span class="q">;</span></span></p>
     <h1>Junior Full-Stack Developer with a passion for <em>building web apps</em></h1>
@@ -209,7 +220,7 @@ html:not(.js) .deck-card{position:relative;inset:auto;margin-bottom:.75rem;trans
 };</pre>
 </div></section>
 
-<section class="alt"><div class="in rv">
+<section class="alt"><canvas class="warp" aria-hidden="true"></canvas><div class="in rv">
   <h2>Education and experience</h2>
   <div class="grid3">
     <div class="xp"><small>2024 – 2026</small><strong>Diploma in Full-Stack Development</strong><small>ISTA NTIC, Rabat</small></div>
@@ -253,7 +264,7 @@ html:not(.js) .deck-card{position:relative;inset:auto;margin-bottom:.75rem;trans
   </div>
 </div></section>
 
-<section class="alt" id="work"><div class="in rv">
+<section class="alt" id="work"><canvas class="warp" aria-hidden="true"></canvas><div class="in rv">
   <h2>Selected projects</h2>
   <div class="pgrid">
     <article class="card pcard" data-tilt>
@@ -620,6 +631,133 @@ if (canvas && hero) {
       if (!dragging && !hovered && !document.hidden) goTo(idx + 1);
     }, 5200);
   }
+})();
+</script>
+<script>
+(function(){
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (reduce || !fine) return;
+  var root = document.documentElement;
+  root.classList.add("cursor-live");
+
+  var dot = document.createElement("div");
+  dot.className = "cur cur-dot";
+  var ring = document.createElement("div");
+  ring.className = "cur cur-ring";
+  document.body.appendChild(ring);
+  document.body.appendChild(dot);
+
+  var mx = innerWidth / 2, my = innerHeight / 2, seen = false;
+  var rx = mx, ry = my, rw = 34, rh = 34, rr = 17;
+  var tx = mx, ty = my, tw = 34, th = 34, tr = 17;
+  var hoverEl = null;
+
+  function wrapTarget(el){
+    return el && el.closest ? el.closest("a,button,[data-tilt],.deck-card") : null;
+  }
+  document.addEventListener("pointerover", function(e){
+    var t = wrapTarget(e.target);
+    if (t) hoverEl = t;
+  });
+  document.addEventListener("pointerout", function(e){
+    if (hoverEl && !hoverEl.contains(e.relatedTarget)) hoverEl = null;
+  });
+  addEventListener("pointermove", function(e){ mx = e.clientX; my = e.clientY; seen = true; dirty = true; }, { passive: true });
+  document.addEventListener("pointerleave", function(){ seen = false; });
+  document.addEventListener("pointerenter", function(){ seen = true; });
+
+  // dotted background that warps around the cursor
+  var layers = [];
+  [].slice.call(document.querySelectorAll(".hero, section.alt")).forEach(function(sec){
+    var c = sec.querySelector(".warp");
+    if (c) layers.push({ sec: sec, c: c, ctx: c.getContext("2d"), w: 0, h: 0, dpr: 0 });
+  });
+  if (layers.length) root.classList.add("warp-on");
+
+  function dotColor(){
+    return getComputedStyle(root).getPropertyValue("--line").trim() || "#e4e5ea";
+  }
+  var col = dotColor();
+
+  function size(L){
+    var w = L.sec.clientWidth, h = L.sec.clientHeight;
+    var dpr = Math.min(devicePixelRatio || 1, 2);
+    if (w === L.w && h === L.h && dpr === L.dpr) return;
+    L.w = w; L.h = h; L.dpr = dpr;
+    L.c.width = Math.round(w * dpr);
+    L.c.height = Math.round(h * dpr);
+    L.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  var dirty = true;
+  function drawLayer(L){
+    size(L);
+    var w = L.w, h = L.h, ctx = L.ctx;
+    if (!w || !h) return;
+    var r = L.sec.getBoundingClientRect();
+    if (r.bottom < -220 || r.top > innerHeight + 220) return;
+    var px = mx - r.left, py = my - r.top;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = col;
+    var R = 175, R2 = R * R, STEP = 26;
+    for (var y = 13; y < h + STEP; y += STEP){
+      for (var x = 13; x < w + STEP; x += STEP){
+        var X = x, Y = y, s = 1;
+        var dx = x - px, dy = y - py, d2 = dx * dx + dy * dy;
+        if (d2 < R2){
+          var d = Math.sqrt(d2) || 1e-4, f = 1 - d / R, e = f * f;
+          var a = Math.atan2(dy, dx) + e * 2.05;
+          var nd = d * (1 - e * 0.34);
+          X = px + Math.cos(a) * nd;
+          Y = py + Math.sin(a) * nd;
+          s = 1 + e;
+        }
+        ctx.beginPath();
+        ctx.arc(X, Y, 1.15 * s, 0, 6.2832);
+        ctx.fill();
+      }
+    }
+  }
+
+  function frame(){
+    if (hoverEl && hoverEl.isConnected){
+      var r = hoverEl.getBoundingClientRect();
+      tx = r.left + r.width / 2;
+      ty = r.top + r.height / 2;
+      tw = r.width + 14;
+      th = r.height + 14;
+      var br = parseFloat(getComputedStyle(hoverEl).borderTopLeftRadius) || 0;
+      tr = Math.max(9, br + 7);
+    } else {
+      hoverEl = null;
+      tx = mx; ty = my; tw = 34; th = 34; tr = 17;
+    }
+    rx += (tx - rx) * 0.22;
+    ry += (ty - ry) * 0.22;
+    rw += (tw - rw) * 0.22;
+    rh += (th - rh) * 0.22;
+    rr += (tr - rr) * 0.2;
+    ring.style.width = rw.toFixed(1) + "px";
+    ring.style.height = rh.toFixed(1) + "px";
+    ring.style.borderRadius = rr.toFixed(1) + "px";
+    ring.style.transform = "translate3d(" + (rx - rw / 2).toFixed(1) + "px," + (ry - rh / 2).toFixed(1) + "px,0)";
+    ring.style.opacity = seen ? "1" : "0";
+    dot.style.opacity = seen ? "1" : "0";
+    dot.style.transform = "translate3d(" + (mx - 3.5) + "px," + (my - 3.5) + "px,0)";
+    if (dirty){
+      dirty = false;
+      for (var i = 0; i < layers.length; i++) drawLayer(layers[i]);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  addEventListener("scroll", function(){ dirty = true; }, { passive: true });
+  addEventListener("resize", function(){ dirty = true; });
+  new MutationObserver(function(){ col = dotColor(); dirty = true; }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  var dq = matchMedia("(prefers-color-scheme: dark)");
+  if (dq.addEventListener) dq.addEventListener("change", function(){ col = dotColor(); dirty = true; });
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
