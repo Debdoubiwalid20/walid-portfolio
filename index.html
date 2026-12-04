@@ -63,6 +63,9 @@ footer p{color:var(--muted);margin:.5rem 0 1.5rem}
 
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
 .pcard{display:flex;flex-direction:column}
+.pthumb{display:block;width:calc(100% + 3rem);margin:-1.5rem -1.5rem 1.1rem;border-radius:9px 9px 0 0;border-bottom:1px solid var(--line);overflow:hidden}
+.pthumb img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center;transition:transform .5s ease}
+.pcard:hover .pthumb img{transform:scale(1.03)}
 .pcard h3{margin:0 0 .5rem;font-size:1.15rem}
 .pcard p{margin:0;font-size:.97rem}
 .pcard .tags{margin-top:1rem}
@@ -254,15 +257,17 @@ html:not(.js) .deck-card{position:relative;inset:auto;margin-bottom:.75rem;trans
   <h2>Selected projects</h2>
   <div class="pgrid">
     <article class="card pcard" data-tilt>
+      <a class="pthumb" href="https://wavyspoticlone.netlify.app/" target="_blank" rel="noopener" tabindex="-1"><img src="img/wavy.png" alt="Wavy landing page — Make it wavy" loading="lazy"></a>
       <h3>Wavy &mdash; Spotify-style player</h3>
-      <p>Full-stack music player with accounts, favourites and a browser synth engine &mdash; eight tracks, zero audio files.</p>
-      <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Node.js</li><li>SQLite</li><li>REST</li></ul>
+      <p>Full-stack music player with accounts, favourites and a synth engine that writes all eight tracks in the browser &mdash; with charts, radio and a daily mix.</p>
+      <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Node.js</li><li>SQLite</li><li>Web Audio</li><li>REST</li></ul>
       <div class="plinks">
         <a class="plink" href="https://wavyspoticlone.netlify.app/" target="_blank" rel="noopener">Live demo &rarr;</a>
         <a class="plink muted" href="https://github.com/Debdoubiwalid20/wavy" target="_blank" rel="noopener">Source code</a>
       </div>
     </article>
     <article class="card pcard" data-tilt>
+      <a class="pthumb" href="https://atacadaosclone.netlify.app/" target="_blank" rel="noopener" tabindex="-1"><img src="img/atacadao.png" alt="Atacadão Maroc store homepage — Le prix de gros, sans détour" loading="lazy"></a>
       <h3>Atacad&atilde;o Maroc &mdash; store clone</h3>
       <p>Bilingual FR/AR wholesale store with catalogue, weekly promos, cart and 20 store locations.</p>
       <ul class="tags"><li>Next.js</li><li>React</li><li>Tailwind CSS</li><li>Responsive</li></ul>
