@@ -124,7 +124,7 @@ nav a:not(.btn){font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95r
 .cbtn{background-image:linear-gradient(115deg,var(--accent),#9a7bff);background-size:0% 100%;background-repeat:no-repeat;background-position:left center;transition:background-size .45s ease,color .25s ease,border-color .25s ease,transform .2s ease,box-shadow .25s ease}
 .cbtn:hover{background-size:100% 100%;background-color:transparent;color:var(--accent-ink);border-color:transparent;transform:translateY(-2px);box-shadow:0 10px 24px -12px color-mix(in srgb,var(--accent) 70%,transparent)}
 .cbtn:active{transform:translateY(0) scale(.98)}
-#theme{transition:border-color .25s ease,background .35s ease,color .25s ease,transform .3s ease}
+#theme{transition:border-color .25s ease,background .35s ease,color .25s ease,transform .3s ease,box-shadow .25s ease}
 #theme:hover{background:linear-gradient(120deg,var(--accent),#9a7bff);color:var(--accent-ink);border-color:transparent;transform:rotate(180deg)}
 .links a:not(.btn){background-image:linear-gradient(120deg,var(--accent),#9a7bff);background-size:0% 100%;background-repeat:no-repeat;background-position:left center;transition:background-size .4s ease,color .25s ease,border-color .25s ease,transform .2s ease}
 .links a:not(.btn):hover{background-size:100% 100%;background-color:transparent;color:var(--accent-ink);border-color:transparent;transform:translateY(-2px)}
@@ -140,20 +140,24 @@ nav a:not(.btn){font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95r
 .stage-bar h3{margin:0 0 0 .55rem;font:600 .8rem ui-monospace,Menlo,Consolas,monospace;color:#a3a8bd;letter-spacing:.02em}
 .show-grid{display:flex;flex-direction:column;align-items:center;padding:1.2rem 1.4rem 1.6rem}
 .deck-wrap{display:flex;flex-direction:column;align-items:center;width:100%}
-.deck{width:100%;height:370px;perspective:1000px;touch-action:pan-y}
-.deck-stage{position:relative;width:248px;height:298px;margin:20px auto 0;transform-style:preserve-3d;transition:transform .4s ease}
-.deck-card{position:absolute;inset:0;display:flex;flex-direction:column;padding:1rem 1.05rem;border-radius:12px;border:1px solid #2c3350;background:#161b2e;color:#e8eaff;backface-visibility:hidden;box-shadow:0 22px 44px -22px #000;cursor:pointer;user-select:none;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s ease,background .3s,box-shadow .3s}
+.deck{width:100%;height:412px;perspective:1000px;touch-action:pan-y}
+.deck-stage{position:relative;width:286px;height:342px;margin:22px auto 0;transform-style:preserve-3d;transition:transform .4s ease}
+.deck-card{position:absolute;inset:0;display:flex;flex-direction:column;padding:1.15rem 1.2rem;border-radius:14px;border:1px solid #2c3350;background:#161b2e;color:#e8eaff;backface-visibility:hidden;box-shadow:0 22px 44px -22px #000;cursor:pointer;user-select:none;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s ease,background .3s,box-shadow .3s}
 .deck-card.active{background:#1a2038;box-shadow:0 0 0 1px #5b4bff99,0 26px 54px -22px #5b4bff77}
-.deck-card h3{font-size:1.02rem;margin:0 0 .3rem;color:#fff}
-.deck-card p{margin:0;font-size:.8rem;line-height:1.55;color:#a3a8bd}
-.dc-hd{display:flex;align-items:center;gap:.32rem;font:600 .68rem ui-monospace,Menlo,Consolas,monospace;color:#8b90a8;margin-bottom:.65rem}
+.deck-card h3{font-size:1.1rem;margin:0 0 .35rem;color:#fff}
+.deck-card p{margin:0;font-size:.84rem;line-height:1.6;color:#a3a8bd}
+.dc-hd{display:flex;align-items:center;gap:.32rem;font:600 .7rem ui-monospace,Menlo,Consolas,monospace;color:#8b90a8;margin-bottom:.8rem}
 .dc-hd i{width:8px;height:8px;border-radius:50%;flex:none}
 .dc-hd i:nth-child(1){background:#ff5f57}
 .dc-hd i:nth-child(2){background:#febc2e}
 .dc-hd i:nth-child(3){background:#28c840}
 .dc-hd b{font-weight:600;margin-left:.25rem}
-.dc-tags{display:flex;flex-wrap:wrap;gap:.3rem;list-style:none;padding:0;margin:auto 0 0}
-.dc-tags li{font:600 .66rem ui-monospace,Menlo,Consolas,monospace;padding:.1rem .45rem;border-radius:99px;background:#232a4a;color:#b9b3ff}
+.dc-tags{display:flex;flex-wrap:wrap;gap:.3rem;list-style:none;padding:.7rem 0 0;margin:auto 0 0;border-top:1px solid rgba(255,255,255,.06)}
+.dc-tags li{font:600 .7rem ui-monospace,Menlo,Consolas,monospace;padding:.14rem .5rem;border-radius:99px;background:#232a4a;color:#b9b3ff}
+.dc-prev{display:flex;flex-direction:column;gap:.42rem;margin:.95rem 0 0;padding:.7rem .8rem;border-radius:10px;background:rgba(9,13,26,.5);border:1px solid rgba(255,255,255,.05);font:.68rem/1.5 ui-monospace,Menlo,Consolas,monospace;color:#7e86a6;white-space:nowrap;overflow:hidden}
+.dc-prev b{color:#cbc6ff;font-weight:600}
+.dc-prev i{color:#8f84ff;font-style:normal}
+.dc-prev em{color:#e8c97a;font-style:normal}
 .deck-nav{display:flex;align-items:center;gap:1rem;margin-top:.6rem}
 .dbtn{width:34px;height:34px;border-radius:50%;border:1px solid #2c3350;background:#161b2e;color:#dfe3f5;font-size:1.15rem;line-height:1;cursor:pointer;transition:background .25s,border-color .25s,transform .2s}
 .dbtn:hover{background:#232a4a;border-color:#5b4bff;transform:translateY(-2px)}
@@ -161,7 +165,7 @@ nav a:not(.btn){font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95r
 html:not(.js) .deck{height:auto}
 html:not(.js) .deck-stage{width:auto;height:auto;margin:0}
 html:not(.js) .deck-card{position:relative;inset:auto;margin-bottom:.75rem;transform:none!important;opacity:1!important}
-@media (max-width:760px){.show-grid{padding:1rem}.deck{height:350px}.deck-stage{width:232px;height:282px;margin:14px auto 0}}
+@media (max-width:760px){.show-grid{padding:1rem}.deck{height:392px}.deck-stage{width:262px;height:316px;margin:16px auto 0}}
 @media (prefers-reduced-motion:reduce){.deck-stage{transition:none}.deck-card{transition:background .3s,box-shadow .3s}}
 /* --- 3D hero background --- */
 .hero{position:relative;overflow:hidden;isolation:isolate}
@@ -185,10 +189,10 @@ header.scrolled{border-bottom-color:transparent;box-shadow:0 16px 32px -26px var
 nav a:not(.btn)::after{bottom:-5px;height:2px;border-radius:2px}
 .btn{background:var(--accent);background-image:none;border:none;box-shadow:6px 6px 16px color-mix(in srgb,var(--accent) 30%,var(--nd)),-6px -6px 16px var(--nl),inset 0 1px 0 rgba(255,255,255,.25);animation:none}
 .btn::after{display:none}
-.btn:hover{filter:none;transform:translateY(-2px);box-shadow:8px 8px 20px color-mix(in srgb,var(--accent) 30%,var(--nd)),-8px -8px 20px var(--nl)}
+.btn:hover{filter:none;transform:translateY(-2px) scale(1.05);box-shadow:8px 8px 20px color-mix(in srgb,var(--accent) 30%,var(--nd)),-8px -8px 20px var(--nl)}
 .btn:active{transform:translateY(0) scale(.985);box-shadow:inset 4px 4px 10px rgba(0,0,0,.25),inset -4px -4px 10px rgba(255,255,255,.2)}
 #theme{background:var(--bg);border:none;box-shadow:var(--sh-sm);color:var(--ink)}
-#theme:hover{background:var(--bg);border:none;color:var(--accent);transform:none;box-shadow:var(--sh-in)}
+#theme:hover{background:var(--bg);border:none;color:var(--accent);transform:scale(1.12);box-shadow:var(--sh-in)}
 .frame{border:none;background:var(--bg);box-shadow:var(--sh);border-radius:50%}
 .frame::after{inset:8%;width:auto;height:auto;border:none;border-radius:50%;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 68%);filter:blur(26px);z-index:-1;transform:none}
 pre{background:#20263a;border-radius:18px;border:1px solid rgba(255,255,255,.04);box-shadow:var(--sh-in)}
@@ -200,13 +204,17 @@ pre{background:#20263a;border-radius:18px;border:1px solid rgba(255,255,255,.04)
 .xp{border-top:none;background:var(--bg);border-radius:16px;box-shadow:var(--sh-sm);padding:1.1rem 1.2rem;transition:box-shadow .25s}
 .xp:hover{box-shadow:var(--sh-in)}
 .cbtn,.links a:not(.btn){background:var(--bg);background-image:none;border:none;border-radius:999px;box-shadow:var(--sh-sm);color:var(--ink);padding:.55rem 1.15rem}
-.cbtn:hover,.links a:not(.btn):hover{background:var(--bg);background-image:none;border:none;color:var(--accent);transform:none;box-shadow:var(--sh-in)}
-.stage{background:#171c2e;border:none;border-radius:22px;box-shadow:12px 12px 30px var(--nd),-12px -12px 30px var(--nl)}
+.cbtn{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,color .25s}
+.cbtn:hover,.links a:not(.btn):hover{background:var(--bg);background-image:none;border:none;color:var(--accent);transform:scale(1.06);box-shadow:var(--sh-in)}
+.stage{position:relative;background:#171c2e;border:none;border-radius:22px;box-shadow:12px 12px 30px var(--nd),-12px -12px 30px var(--nl)}
+.stage::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(58% 62% at 50% 42%,rgba(91,75,255,.26),transparent 72%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:auto,28px 28px,28px 28px;pointer-events:none}
+.stage-bar,.show-grid{position:relative;z-index:1}
 .stage-bar{background:transparent;border-bottom:1px solid rgba(255,255,255,.05)}
 .deck-card{background:#1d2338;border:none;box-shadow:0 20px 40px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05)}
 .deck-card.active{background:#222945;box-shadow:0 0 0 1px rgba(120,105,255,.5),0 24px 48px -20px rgba(91,75,255,.5)}
-.dbtn{background:#1d2338;border:none;box-shadow:4px 4px 10px rgba(0,0,0,.55),-4px -4px 10px rgba(46,52,74,.5)}
-.dbtn:hover{background:#222945;border:none;box-shadow:inset 3px 3px 8px rgba(0,0,0,.55),inset -3px -3px 8px rgba(46,52,74,.5);transform:none}
+.dbtn{background:#1d2338;border:none;box-shadow:4px 4px 10px rgba(0,0,0,.55),-4px -4px 10px rgba(46,52,74,.5);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background .25s}
+.dbtn:hover{background:#222945;border:none;box-shadow:inset 3px 3px 8px rgba(0,0,0,.55),inset -3px -3px 8px rgba(46,52,74,.5);transform:scale(1.12)}
+@media (prefers-reduced-motion:reduce){.btn:hover,.cbtn:hover,.links a:not(.btn):hover,#theme:hover,.dbtn:hover{transform:none}.btn,.cbtn,.dbtn,#theme{transition:none}}
 </style>
 </head>
 <body>
@@ -268,18 +276,21 @@ pre{background:#20263a;border-radius:18px;border:1px solid rgba(255,255,255,.04)
               <span class="dc-hd"><i></i><i></i><i></i><b>frontend.js</b></span>
               <h3>Frontend</h3>
               <p>Responsive pages on phones and desktops.</p>
+              <div class="dc-prev" aria-hidden="true"><span><i>const</i> ui = <b>render</b>(page);</span><span>grid.<b>responsive</b> = true;</span><span>a11y.<i>check</i>(ui);</span></div>
               <ul class="dc-tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li></ul>
             </div>
             <div class="deck-card">
               <span class="dc-hd"><i></i><i></i><i></i><b>backend.js</b></span>
               <h3>Backend</h3>
               <p>APIs connected to a database.</p>
+              <div class="dc-prev" aria-hidden="true"><span><i>GET</i>  /api/tracks   200</span><span><i>POST</i> /api/playlists 201</span><span>db.<b>query</b>(sql);</span></div>
               <ul class="dc-tags"><li>Node.js</li><li>SQLite</li><li>REST</li><li>PHP</li></ul>
             </div>
             <div class="deck-card">
               <span class="dc-hd"><i></i><i></i><i></i><b>tools.sh</b></span>
               <h3>Tools and learning</h3>
               <p>Everyday workflow — and what I’m learning next.</p>
+              <div class="dc-prev" aria-hidden="true"><span>$ git commit -m "ship"</span><span>$ npm run build</span><span>next <em>→</em> <b>TypeScript</b></span></div>
               <ul class="dc-tags"><li>Git</li><li>GitHub</li><li>Linux</li><li>TypeScript</li></ul>
             </div>
           </div>
@@ -604,8 +615,8 @@ if (canvas && hero) {
       for (var i = 0; i < n; i++) {
         var off = ((i - idx + n + 1) % n) - 1;
         var a = Math.abs(off);
-        cards[i].style.transform = "translate3d(" + (off * 132) + "px,0," + (-a * 105) + "px) rotateY(" + (-off * 26) + "deg) scale(" + (1 - a * 0.14) + ")";
-        cards[i].style.opacity = a ? "0.72" : "1";
+        cards[i].style.transform = "translate3d(" + (off * 166) + "px,0," + (-a * 116) + "px) rotateY(" + (-off * 24) + "deg) scale(" + (1 - a * 0.13) + ")";
+        cards[i].style.opacity = a ? "0.78" : "1";
         cards[i].style.zIndex = 10 - a;
         cards[i].classList.toggle("active", off === 0);
       }
@@ -674,13 +685,13 @@ if (canvas && hero) {
 
   var mx = innerWidth / 2, my = innerHeight / 2, seen = false, press = 0;
   var x = mx, y = my, vx = 0, vy = 0;
-  var w = 30, h = 30, vw = 0, vh = 0;
-  var rad = 15, vr = 0, tint = 0, vt = 0, dotv = 1, vd = 0;
+  var w = 26, h = 26, vw = 0, vh = 0;
+  var rad = 13, vr = 0, tint = 0, vt = 0, dotv = 1, vd = 0;
   var blur = 2, vb = 0;
   var hoverEl = null;
 
   function wrapTarget(el){
-    return el && el.closest ? el.closest("a,button,.deck-card,[data-tilt]") : null;
+    return el && el.closest ? el.closest("button,.btn,.cbtn") : null;
   }
   document.addEventListener("pointerover", function(e){
     var t = wrapTarget(e.target);
@@ -709,25 +720,16 @@ if (canvas && hero) {
     if (dt > 0.05) dt = 0.05;
     if (dt < 0.001) dt = 0.001;
 
-    var cx = mx, cy = my, dw = 30, dh = 30, dr = 15, dtint = 0, ddot = 1, dblur = 2;
+    var cx = mx, cy = my, dw = 26, dh = 26, dr = 13, dtint = 0, ddot = 1, dblur = 2;
     if (hoverEl && hoverEl.isConnected){
       var r = hoverEl.getBoundingClientRect();
-      var interactive = hoverEl.matches("a,button");
-      var isCard = hoverEl.classList.contains("deck-card");
-      if (interactive && !isCard && r.height <= 130 && r.width <= 360){
-        cx = r.left + r.width / 2;
-        cy = r.top + r.height / 2;
-        dw = r.width + 16;
-        dh = r.height + 16;
-        var br = parseFloat(getComputedStyle(hoverEl).borderTopLeftRadius) || 0;
-        dr = Math.max(8, Math.min(dh / 2, br + 8));
-        dtint = 0.15; ddot = 0.1; dblur = 0.5;
-      } else if (interactive || isCard){
-        dw = 86; dh = 86; dr = 43;
-        dtint = 0.3; ddot = 0.3; dblur = 4;
-      } else {
-        dtint = 0.22; ddot = 0.8; dblur = 3;
-      }
+      cx = r.left + r.width / 2;
+      cy = r.top + r.height / 2;
+      dw = r.width + 16;
+      dh = r.height + 16;
+      var br = parseFloat(getComputedStyle(hoverEl).borderTopLeftRadius) || 0;
+      dr = Math.max(8, Math.min(dh / 2, br + 8));
+      dtint = 0.15; ddot = 0.06; dblur = 0.5;
     }
     var pf = 1 - press * 0.06;
     dw *= pf; dh *= pf;
