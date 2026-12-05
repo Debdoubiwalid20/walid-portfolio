@@ -215,13 +215,61 @@ pre{background:#20263a;border-radius:18px;border:1px solid rgba(255,255,255,.04)
 .dbtn{background:#1d2338;border:none;box-shadow:4px 4px 10px rgba(0,0,0,.55),-4px -4px 10px rgba(46,52,74,.5);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background .25s}
 .dbtn:hover{background:#222945;border:none;box-shadow:inset 3px 3px 8px rgba(0,0,0,.55),inset -3px -3px 8px rgba(46,52,74,.5);transform:scale(1.12)}
 @media (prefers-reduced-motion:reduce){.btn:hover,.cbtn:hover,.links a:not(.btn):hover,#theme:hover,.dbtn:hover{transform:none}.btn,.cbtn,.dbtn,#theme{transition:none}}
+
+/* --- holographic project cards --- */
+.pgrid{perspective:1200px}
+.pcard{transform-style:preserve-3d}
+.pcard .pthumb{transform:translateZ(16px)}
+.pcard h3{transform:translateZ(9px)}
+.pcard .tags{transform:translateZ(6px)}
+.pcard::before,.pcard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;transform:translateZ(52px)}
+.pcard::before{background:linear-gradient(115deg,transparent 30%,color-mix(in srgb,var(--accent) 20%,transparent) 44%,color-mix(in srgb,var(--yellow) 15%,transparent) 52%,color-mix(in srgb,var(--accent) 10%,transparent) 60%,transparent 72%);background-size:220% 220%;background-position:var(--bx,50%) var(--by,50%)}
+.pcard::after{background:radial-gradient(260px circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.55),rgba(255,255,255,.08) 48%,transparent 66%)}
+.pcard:hover::before,.pcard:hover::after{opacity:1}
+:root[data-theme="dark"] .pcard::after{background:radial-gradient(260px circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.28),rgba(255,255,255,.05) 46%,transparent 64%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pcard::after{background:radial-gradient(260px circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.28),rgba(255,255,255,.05) 46%,transparent 64%)}}
+
+/* --- floating 3D headings --- */
+.hero h1{transform-origin:50% 65%;text-shadow:0 1px 0 var(--nl),0 12px 26px color-mix(in srgb,var(--nd) 55%,transparent)}
+section h2,footer h2{text-shadow:0 1px 0 var(--nl),0 10px 24px color-mix(in srgb,var(--nd) 45%,transparent)}
+.js .in.rv h2{transform-origin:50% 100%;transform:perspective(700px) translate3d(0,18px,-90px) rotateX(16deg);opacity:0;transition:transform .85s cubic-bezier(.2,.7,.2,1),opacity .6s ease}
+.js .in.rv.in-view h2{transform:perspective(700px) translate3d(0,0,0) rotateX(0deg);opacity:1}
+
+/* --- neumorphic 3D theme switch --- */
+#theme{width:62px;height:34px;border-radius:999px;padding:0;display:inline-flex;align-items:center;overflow:hidden;background:var(--bg);box-shadow:var(--sh-in)}
+#theme .knob{display:block;width:26px;height:26px;margin-left:4px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff,color-mix(in srgb,var(--nl) 88%,#fff) 40%,color-mix(in srgb,var(--nd) 55%,#fff) 92%);box-shadow:2px 3px 7px rgba(30,37,58,.32),inset -2px -2px 4px rgba(0,0,0,.1),inset 1px 1px 2px rgba(255,255,255,.95);transition:transform .32s cubic-bezier(.2,.7,.2,1),background .3s ease,box-shadow .3s ease}
+#theme:hover{background:var(--bg);border:none;color:var(--accent);transform:scale(1.06);box-shadow:var(--sh-in)}
+#theme:hover .knob{box-shadow:2px 3px 7px rgba(30,37,58,.32),0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent),inset -2px -2px 4px rgba(0,0,0,.1),inset 1px 1px 2px rgba(255,255,255,.95)}
+:root[data-theme="dark"] #theme .knob{transform:translateX(28px);background:radial-gradient(circle at 32% 26%,#f7f5ff,#c3c6e0 44%,#8589b0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #theme .knob{transform:translateX(28px);background:radial-gradient(circle at 32% 26%,#f7f5ff,#c3c6e0 44%,#8589b0)}}
+@media (max-width:480px){nav{gap:.9rem}#theme{width:54px;height:30px}#theme .knob{width:22px;height:22px}:root[data-theme="dark"] #theme .knob{transform:translateX(24px)}}
+@media (max-width:480px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) #theme .knob{transform:translateX(24px)}}
+
+/* --- button glow --- */
+.btn:hover{box-shadow:8px 8px 20px color-mix(in srgb,var(--accent) 30%,var(--nd)),-8px -8px 20px var(--nl),0 16px 36px -12px color-mix(in srgb,var(--accent) 70%,transparent)}
+
+/* --- floating wireframe cube --- */
+footer{position:relative;overflow:hidden}
+.cube3d{position:absolute;right:max(4vw,calc(50% - 490px));top:50%;width:76px;height:76px;margin-top:-38px;perspective:640px;pointer-events:none;opacity:.9}
+.cube3d .box{display:block;position:absolute;inset:0;transform-style:preserve-3d;animation:cube-spin 24s linear infinite}
+.cube3d i{position:absolute;inset:0;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 7%,transparent);box-shadow:inset 0 0 30px color-mix(in srgb,var(--accent) 14%,transparent)}
+.cube3d i:nth-child(1){transform:translateZ(38px)}
+.cube3d i:nth-child(2){transform:rotateY(90deg) translateZ(38px)}
+.cube3d i:nth-child(3){transform:rotateY(180deg) translateZ(38px)}
+.cube3d i:nth-child(4){transform:rotateY(-90deg) translateZ(38px)}
+.cube3d i:nth-child(5){transform:rotateX(90deg) translateZ(38px)}
+.cube3d i:nth-child(6){transform:rotateX(-90deg) translateZ(38px)}
+@keyframes cube-spin{from{transform:rotateX(-20deg) rotateY(-30deg)}to{transform:rotateX(-20deg) rotateY(330deg)}}
+@media (max-width:900px){.cube3d{display:none}}
+
+@media (prefers-reduced-motion:reduce){.js .in.rv h2{transform:none;opacity:1;transition:none}.pcard::before,.pcard::after{display:none}#theme .knob{transition:none}#theme:hover{transform:none}.cube3d .box{animation:none;transform:rotateX(-20deg) rotateY(32deg)}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="in">
   <a class="logo" href="#top">walid.</a>
-  <nav><a class="hide" href="#about">#about</a><a class="hide" href="#show">#skillset</a><a class="hide" href="#work">#projects</a><a class="btn" href="cv.pdf" target="_blank" rel="noopener">Check my resume</a><button id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">&#9680;</button></nav>
+  <nav><a class="hide" href="#about">#about</a><a class="hide" href="#show">#skillset</a><a class="hide" href="#work">#projects</a><a class="btn" href="cv.pdf" target="_blank" rel="noopener">Check my resume</a><button id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="knob" aria-hidden="true"></span></button></nav>
 </div></header>
 
 <main id="main">
@@ -335,6 +383,7 @@ pre{background:#20263a;border-radius:18px;border:1px solid rgba(255,255,255,.04)
 </main>
 
 <footer id="contact">
+  <div class="cube3d" aria-hidden="true"><div class="box"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <h2>Let’s work together</h2>
   <p>I’m looking for a junior developer role.</p>
   <a class="btn" href="mailto:debdoubiwalid@gmail.com">debdoubiwalid@gmail.com</a>
@@ -591,11 +640,49 @@ if (canvas && hero) {
     el.addEventListener("pointerleave", function(){ hover = false; tx = 0; ty = 0; kick(); });
     el.addEventListener("pointermove", function(e){
       var r = el.getBoundingClientRect();
-      tx = -((e.clientY - r.top) / r.height - 0.5) * 6;
-      ty = ((e.clientX - r.left) / r.width - 0.5) * 7;
+      var px = (e.clientX - r.left) / r.width;
+      var py = (e.clientY - r.top) / r.height;
+      var card = el.classList.contains("pcard");
+      var ax = card ? 9 : 6, ay = card ? 11 : 7;
+      tx = -(py - 0.5) * ax;
+      ty = (px - 0.5) * ay;
+      if (card) {
+        el.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+        el.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+        el.style.setProperty("--bx", (100 - px * 100).toFixed(1) + "%");
+        el.style.setProperty("--by", (py * 100).toFixed(1) + "%");
+      }
       kick();
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var hero = document.querySelector(".hero");
+  var h1 = hero && hero.querySelector("h1");
+  if (reduce || !fine || !h1) return;
+  var rx = 0, ry = 0, trx = 0, try_ = 0, raf = null;
+  function apply(){
+    h1.style.transform = "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+  }
+  function loop(){
+    raf = null;
+    rx += (trx - rx) * 0.08;
+    ry += (try_ - ry) * 0.08;
+    apply();
+    if (Math.abs(trx - rx) > 0.02 || Math.abs(try_ - ry) > 0.02) raf = requestAnimationFrame(loop);
+  }
+  function kick(){ if (!raf) raf = requestAnimationFrame(loop); }
+  hero.addEventListener("pointermove", function(e){
+    var r = hero.getBoundingClientRect();
+    trx = (0.5 - (e.clientY - r.top) / r.height) * 5;
+    try_ = ((e.clientX - r.left) / r.width - 0.5) * 7;
+    kick();
+  });
+  hero.addEventListener("pointerleave", function(){ trx = 0; try_ = 0; kick(); });
 })();
 </script>
 <script>
