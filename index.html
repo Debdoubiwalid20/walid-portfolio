@@ -187,9 +187,9 @@ html:not(.js) .deck-card{position:relative;inset:auto;margin-bottom:.75rem;trans
 header{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
 header.scrolled{border-bottom-color:transparent;box-shadow:0 16px 32px -26px var(--nd)}
 nav a:not(.btn)::after{bottom:-5px;height:2px;border-radius:2px}
-.btn{background:var(--accent);background-image:none;border:none;box-shadow:6px 6px 16px color-mix(in srgb,var(--accent) 30%,var(--nd)),-6px -6px 16px var(--nl),inset 0 1px 0 rgba(255,255,255,.25);animation:none}
+.btn{background:var(--accent);background-image:none;border:none;box-shadow:0 12px 26px -14px color-mix(in srgb,var(--accent) 65%,transparent);animation:none}
 .btn::after{display:none}
-.btn:hover{filter:none;transform:translateY(-2px) scale(1.05);box-shadow:8px 8px 20px color-mix(in srgb,var(--accent) 30%,var(--nd)),-8px -8px 20px var(--nl)}
+.btn:hover{filter:none;transform:translateY(-2px) scale(1.05);box-shadow:0 18px 34px -14px color-mix(in srgb,var(--accent) 75%,transparent)}
 .btn:active{transform:translateY(0) scale(.985);box-shadow:inset 4px 4px 10px rgba(0,0,0,.25),inset -4px -4px 10px rgba(255,255,255,.2)}
 #theme{background:var(--bg);border:none;box-shadow:var(--sh-sm);color:var(--ink)}
 #theme:hover{background:var(--bg);border:none;color:var(--accent);transform:scale(1.12);box-shadow:var(--sh-in)}
@@ -272,7 +272,7 @@ section h2,footer h2{text-shadow:0 1px 0 var(--nl),0 10px 24px color-mix(in srgb
 @media (max-width:480px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) #theme .knob{transform:translateX(24px)}}
 
 /* --- button glow --- */
-.btn:hover{box-shadow:8px 8px 20px color-mix(in srgb,var(--accent) 30%,var(--nd)),-8px -8px 20px var(--nl),0 16px 36px -12px color-mix(in srgb,var(--accent) 70%,transparent)}
+.btn:hover{box-shadow:0 18px 34px -14px color-mix(in srgb,var(--accent) 75%,transparent)}
 
 /* --- floating wireframe cube --- */
 footer{position:relative;overflow:hidden}
