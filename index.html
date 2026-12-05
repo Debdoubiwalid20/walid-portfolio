@@ -10,7 +10,7 @@
 <meta property="og:title" content="Walid Debdoubi – Junior Full-Stack Developer">
 <meta property="og:description" content="Portfolio of Walid Debdoubi, junior full-stack developer in Rabat, Morocco. React, Node.js and SQLite projects, including Wavy, a Spotify-style music player.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b4bff'/%3E%3Ctext x='32' y='46' font-size='38' font-family='Arial' font-weight='800' text-anchor='middle' fill='%23ffc21a'%3EW%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;800&family=Source+Sans+3:wght@400;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e6ebf2;--alt:#dee4ee;--card:#e6ebf2;--ink:#262b3a;--muted:#616a7e;--line:#d8dee9;--accent:#5b4bff;--accent-ink:#fff;--yellow:#ffc21a;--coral:#f4a08a;--nl:#ffffff;--nd:#c2cbda;--sh:9px 9px 22px var(--nd),-9px -9px 22px var(--nl);--sh-sm:5px 5px 12px var(--nd),-5px -5px 12px var(--nl);--sh-in:inset 5px 5px 11px var(--nd),inset -5px -5px 11px var(--nl);color-scheme:light;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -216,25 +216,6 @@ pre{background:#20263a;border-radius:18px;border:1px solid rgba(255,255,255,.04)
 @keyframes chip-float{0%,100%{transform:translate3d(0,0,64px) rotate(var(--r,0deg))}50%{transform:translate3d(0,-13px,84px) rotate(var(--r,0deg))}}
 @media (max-width:760px){.portrait{width:300px;margin-bottom:.5rem}.chip{font-size:.64rem;padding:.32rem .55rem}.chip-d{display:none}}
 
-/* --- floating 3D hero planks --- */
-.planks{position:relative;width:min(100%,380px);height:178px;margin:4.2rem 0 -.6rem;pointer-events:none;user-select:none;filter:drop-shadow(0 26px 22px rgba(15,19,38,.2))}
-.planks::before{content:"";position:absolute;left:2%;right:2%;top:8%;bottom:0;background:radial-gradient(58% 62% at 55% 58%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 72%);filter:blur(14px);z-index:-1}
-.plank{position:absolute;display:grid;place-items:center;height:56px;border-radius:2px;background:#232637;color:#f5f2ea;font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-style:italic;font-size:1.3rem;line-height:1;letter-spacing:.01em;transform:rotate(-24deg)}
-.plank span{padding:0 .9rem}
-.plank::before{content:"";position:absolute;left:0;top:100%;width:100%;height:13px;background:linear-gradient(180deg,#191c2c,#12141f);transform:skewX(29deg);transform-origin:top left}
-.plank::after{content:"";position:absolute;left:100%;top:0;width:7px;height:100%;background:linear-gradient(90deg,#343a5c,#262b45);transform:skewY(61deg);transform-origin:top left}
-.plank-a{left:0;top:0;width:57%;animation:plank-float-a 7s ease-in-out infinite}
-.plank-b{left:31%;top:88px;width:63%;animation:plank-float-b 8.4s ease-in-out infinite;animation-delay:-2.1s}
-@keyframes plank-float-a{0%,100%{transform:rotate(-24deg) translateY(0)}50%{transform:rotate(-24deg) translateY(-7px)}}
-@keyframes plank-float-b{0%,100%{transform:rotate(-24deg) translateY(0)}50%{transform:rotate(-24deg) translateY(6px)}}
-:root[data-theme="dark"] .plank{background:#2b3151;color:#f2efe7}
-:root[data-theme="dark"] .plank::before{background:linear-gradient(180deg,#1a1f33,#12152a)}
-:root[data-theme="dark"] .plank::after{background:linear-gradient(90deg,#3c4570,#2a3054)}
-:root[data-theme="dark"] .planks{filter:drop-shadow(0 24px 26px rgba(0,0,0,.5))}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .plank{background:#2b3151;color:#f2efe7}:root:not([data-theme="light"]) .plank::before{background:linear-gradient(180deg,#1a1f33,#12152a)}:root:not([data-theme="light"]) .plank::after{background:linear-gradient(90deg,#3c4570,#2a3054)}:root:not([data-theme="light"]) .planks{filter:drop-shadow(0 24px 26px rgba(0,0,0,.5))}}
-@media (max-width:480px){.planks{height:160px;margin-top:3.6rem}.plank{height:50px;font-size:1.05rem}.plank-b{top:78px}}
-@media (prefers-reduced-motion:reduce){.plank-a,.plank-b{animation:none}}
-
 /* --- project cards: image glare + 3D entrance --- */
 .pgrid{perspective:1200px}
 .pcard{transform-style:preserve-3d}
@@ -321,10 +302,6 @@ footer{position:relative;overflow:hidden}
     <div class="row">
       <a class="btn" href="cv.pdf" target="_blank" rel="noopener">Check my resume</a>
       <a href="https://github.com/Debdoubiwalid20">GitHub</a>
-    </div>
-    <div class="planks" aria-hidden="true">
-      <span class="plank plank-a"><span>Is this UX?</span></span>
-      <span class="plank plank-b"><span>(Clearly not)</span></span>
     </div>
   </div>
   <div class="portrait">
