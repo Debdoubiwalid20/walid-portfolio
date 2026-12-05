@@ -191,8 +191,7 @@ nav a:not(.btn)::after{bottom:-5px;height:2px;border-radius:2px}
 .btn::after{display:none}
 .btn:hover{filter:none;transform:translateY(-2px) scale(1.05);box-shadow:0 18px 34px -14px color-mix(in srgb,var(--accent) 75%,transparent)}
 .btn:active{transform:translateY(0) scale(.985);box-shadow:inset 4px 4px 10px rgba(0,0,0,.25),inset -4px -4px 10px rgba(255,255,255,.2)}
-#theme{background:var(--bg);border:none;box-shadow:var(--sh-sm);color:var(--ink)}
-#theme:hover{background:var(--bg);border:none;color:var(--accent);transform:scale(1.12);box-shadow:var(--sh-in)}
+
 .frame{border:none;background:var(--bg);box-shadow:var(--sh);border-radius:50%}
 .frame::after{inset:8%;width:auto;height:auto;border:none;border-radius:50%;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 68%);filter:blur(26px);z-index:-1;transform:none}
 pre{background:#20263a;border-radius:18px;border:1px solid rgba(255,255,255,.04);box-shadow:var(--sh-in)}
@@ -262,14 +261,24 @@ section h2,footer h2{text-shadow:0 1px 0 var(--nl),0 10px 24px color-mix(in srgb
 .js .in.rv.in-view h2{transform:perspective(700px) translate3d(0,0,0) rotateX(0deg);opacity:1}
 
 /* --- neumorphic 3D theme switch --- */
-#theme{width:62px;height:34px;border-radius:999px;padding:0;display:inline-flex;align-items:center;overflow:hidden;background:var(--bg);box-shadow:var(--sh-in)}
-#theme .knob{display:block;width:26px;height:26px;margin-left:4px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff,color-mix(in srgb,var(--nl) 88%,#fff) 40%,color-mix(in srgb,var(--nd) 55%,#fff) 92%);box-shadow:2px 3px 7px rgba(30,37,58,.32),inset -2px -2px 4px rgba(0,0,0,.1),inset 1px 1px 2px rgba(255,255,255,.95);transition:transform .32s cubic-bezier(.2,.7,.2,1),background .3s ease,box-shadow .3s ease}
-#theme:hover{background:var(--bg);border:none;color:var(--accent);transform:scale(1.06);box-shadow:var(--sh-in)}
-#theme:hover .knob{box-shadow:2px 3px 7px rgba(30,37,58,.32),0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent),inset -2px -2px 4px rgba(0,0,0,.1),inset 1px 1px 2px rgba(255,255,255,.95)}
-:root[data-theme="dark"] #theme .knob{transform:translateX(28px);background:radial-gradient(circle at 32% 26%,#f7f5ff,#c3c6e0 44%,#8589b0)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #theme .knob{transform:translateX(28px);background:radial-gradient(circle at 32% 26%,#f7f5ff,#c3c6e0 44%,#8589b0)}}
-@media (max-width:480px){nav{gap:.9rem}#theme{width:54px;height:30px}#theme .knob{width:22px;height:22px}:root[data-theme="dark"] #theme .knob{transform:translateX(24px)}}
-@media (max-width:480px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) #theme .knob{transform:translateX(24px)}}
+#theme{width:32px;height:54px;padding:0;border:none;border-radius:11px;background:transparent;box-shadow:none;display:inline-grid;place-items:center;color:var(--ink);cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+#theme:hover{background:transparent;border:none;color:var(--ink);transform:translateY(-1px) scale(1.06);box-shadow:none}
+#theme:active{transform:translateY(0) scale(.96)}
+#theme:hover .plate{box-shadow:3px 3px 10px var(--nd),-3px -3px 10px var(--nl),0 0 0 2px color-mix(in srgb,var(--accent) 20%,transparent)}
+#theme .plate{position:relative;display:block;width:100%;height:100%;border-radius:11px;background:var(--bg);box-shadow:3px 3px 8px var(--nd),-3px -3px 8px var(--nl),inset 0 0 0 1px color-mix(in srgb,var(--nl) 55%,transparent);transition:box-shadow .25s ease}
+#theme .plate::before{content:"";position:absolute;inset:3px;border-radius:8px;background:var(--bg);box-shadow:inset 2px 2px 4px var(--nd),inset -2px -2px 4px var(--nl)}
+#theme .rocker{position:absolute;inset:5px;border-radius:7px;overflow:hidden;background:color-mix(in srgb,var(--bg) 90%,var(--nd));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--nd) 60%,transparent);z-index:1}
+#theme .half{position:absolute;left:0;right:0;transition:box-shadow .35s ease,background .35s ease}
+#theme .half.top{top:0;height:54%;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,color-mix(in srgb,var(--nl) 65%,var(--bg)),var(--bg));box-shadow:inset 0 3px 6px color-mix(in srgb,var(--nd) 85%,transparent),inset 0 -1px 0 var(--nl)}
+#theme .half.bot{top:56%;bottom:0;border-radius:2px 2px 7px 7px;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 65%,var(--nl)),var(--bg));box-shadow:0 2px 5px color-mix(in srgb,var(--nd) 55%,transparent),inset 0 1px 0 color-mix(in srgb,var(--nl) 85%,transparent)}
+#theme .dot{position:absolute;left:50%;top:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--yellow);box-shadow:0 0 6px color-mix(in srgb,var(--yellow) 70%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--yellow) 55%,#fff);transition:background .3s ease,box-shadow .3s ease;z-index:2}
+#theme .lever{position:absolute;left:50%;bottom:3px;width:3px;height:9px;margin-left:-1.5px;border-radius:2px;background:color-mix(in srgb,var(--nd) 80%,var(--bg));box-shadow:inset 0 1px 2px rgba(0,0,0,.3),0 1px 0 var(--nl);transition:background .3s ease,box-shadow .3s ease;z-index:2}
+:root[data-theme="dark"] #theme .half.top{box-shadow:0 2px 5px rgba(0,0,0,.4),inset 0 1px 0 color-mix(in srgb,var(--nl) 90%,transparent)}
+:root[data-theme="dark"] #theme .half.bot{box-shadow:inset 0 -3px 6px var(--nd),inset 0 1px 0 color-mix(in srgb,var(--nl) 45%,transparent)}
+:root[data-theme="dark"] #theme .dot{background:var(--accent);box-shadow:0 0 7px color-mix(in srgb,var(--accent) 85%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--accent) 55%,#fff)}
+:root[data-theme="dark"] #theme .lever{background:var(--accent);box-shadow:inset 0 0 2px rgba(0,0,0,.4),0 0 8px color-mix(in srgb,var(--accent) 65%,transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #theme .half.top{box-shadow:0 2px 5px rgba(0,0,0,.4),inset 0 1px 0 color-mix(in srgb,var(--nl) 90%,transparent)}:root:not([data-theme="light"]) #theme .half.bot{box-shadow:inset 0 -3px 6px var(--nd),inset 0 1px 0 color-mix(in srgb,var(--nl) 45%,transparent)}:root:not([data-theme="light"]) #theme .dot{background:var(--accent);box-shadow:0 0 7px color-mix(in srgb,var(--accent) 85%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--accent) 55%,#fff)}:root:not([data-theme="light"]) #theme .lever{background:var(--accent);box-shadow:inset 0 0 2px rgba(0,0,0,.4),0 0 8px color-mix(in srgb,var(--accent) 65%,transparent)}}
+@media (max-width:480px){nav{gap:.9rem}#theme{width:28px;height:48px}}
 
 /* --- button glow --- */
 .btn:hover{box-shadow:0 18px 34px -14px color-mix(in srgb,var(--accent) 75%,transparent)}
@@ -288,14 +297,14 @@ footer{position:relative;overflow:hidden}
 @keyframes cube-spin{from{transform:rotateX(-20deg) rotateY(-30deg)}to{transform:rotateX(-20deg) rotateY(330deg)}}
 @media (max-width:900px){.cube3d{display:none}}
 
-@media (prefers-reduced-motion:reduce){.js .in.rv h2{transform:none;opacity:1;transition:none}.pcard{animation:none!important}.pcard .pthumb::before,.pcard .pthumb::after{display:none}#theme .knob{transition:none}#theme:hover{transform:none}.cube3d .box{animation:none;transform:rotateX(-20deg) rotateY(32deg)}.chip,.pring{animation:none}}
+@media (prefers-reduced-motion:reduce){.js .in.rv h2{transform:none;opacity:1;transition:none}.pcard{animation:none!important}.pcard .pthumb::before,.pcard .pthumb::after{display:none}#theme,#theme .plate,#theme .half,#theme .dot,#theme .lever{transition:none}#theme:hover{transform:none}.cube3d .box{animation:none;transform:rotateX(-20deg) rotateY(32deg)}.chip,.pring{animation:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="in">
   <a class="logo" href="#top">walid.</a>
-  <nav><a class="hide" href="#about">#about</a><a class="hide" href="#show">#skillset</a><a class="hide" href="#work">#projects</a><a class="btn" href="cv.pdf" target="_blank" rel="noopener">Check my resume</a><button id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="knob" aria-hidden="true"></span></button></nav>
+  <nav><a class="hide" href="#about">#about</a><a class="hide" href="#show">#skillset</a><a class="hide" href="#work">#projects</a><a class="btn" href="cv.pdf" target="_blank" rel="noopener">Check my resume</a><button id="theme" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="plate" aria-hidden="true"><span class="rocker"><span class="half top"></span><span class="half bot"></span><span class="dot"></span><span class="lever"></span></span></span></button></nav>
 </div></header>
 
 <main id="main">
@@ -438,10 +447,15 @@ var d=document,r=d.documentElement,h=d.querySelector("header");
 r.classList.add("js");
 d.getElementById("yr").textContent=new Date().getFullYear();
 try{var t=localStorage.getItem("theme");if(t)r.setAttribute("data-theme",t)}catch(e){}
-d.getElementById("theme").addEventListener("click",function(){
-  var dark=r.getAttribute("data-theme")?r.getAttribute("data-theme")==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
-  var n=dark?"light":"dark";r.setAttribute("data-theme",n);
+var themeBtn=d.getElementById("theme"),sysDark=matchMedia("(prefers-color-scheme:dark)");
+function isDark(){return r.getAttribute("data-theme")?r.getAttribute("data-theme")==="dark":sysDark.matches}
+function syncSwitch(){themeBtn.setAttribute("aria-checked",isDark()?"true":"false")}
+syncSwitch();
+if(sysDark.addEventListener)sysDark.addEventListener("change",syncSwitch);
+themeBtn.addEventListener("click",function(){
+  var n=isDark()?"light":"dark";r.setAttribute("data-theme",n);
   try{localStorage.setItem("theme",n)}catch(e){}
+  syncSwitch();
 });
 addEventListener("scroll",function(){h.classList.toggle("scrolled",scrollY>8)},{passive:true});
 var rv=d.querySelectorAll(".rv");
