@@ -94,14 +94,8 @@ nav a:not(.btn):hover::after,nav a.active::after{transform:scaleX(1)}
 .facts li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ec27e;margin-right:.5rem}
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .js .rv.in-view{opacity:1;transform:none}
-.links{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;margin-top:1.5rem}
-.links a:not(.btn){display:inline-flex;align-items:center;gap:.5rem;color:var(--ink);font-weight:600;text-decoration:none;border:1.5px solid var(--line);border-radius:99px;padding:.5rem 1.1rem;transition:border-color .2s,background .2s,transform .2s}
-.links a:not(.btn):hover{border-color:var(--accent);background-color:var(--alt);transform:translateY(-2px)}
-.links a:not(.btn) svg{width:18px;height:18px;fill:currentColor;flex:none}
 .copy{font-size:.9rem;color:var(--muted);margin:2rem 0 0!important}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.card,.card:hover{transition:none;transform:none}}
-.cbtn{display:inline-flex;align-items:center;font:600 1rem "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:99px;padding:.5rem 1.1rem;cursor:pointer;transition:border-color .2s,background .2s}
-.cbtn:hover{border-color:var(--accent);background-color:var(--alt)}
 /* --- typing name --- */
 .code-line{margin:0 0 1rem;font:600 1rem/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--muted);white-space:nowrap;overflow:hidden}
 .code-line .k{color:var(--accent)}
@@ -121,15 +115,9 @@ nav a:not(.btn){font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95r
 .btn:hover::after{transform:translateX(130%)}
 .btn:active{transform:translateY(0) scale(.98)}
 @keyframes btnflow{from{background-position:0% 50%}to{background-position:100% 50%}}
-.cbtn{background-image:linear-gradient(115deg,var(--accent),#9a7bff);background-size:0% 100%;background-repeat:no-repeat;background-position:left center;transition:background-size .45s ease,color .25s ease,border-color .25s ease,transform .2s ease,box-shadow .25s ease}
-.cbtn:hover{background-size:100% 100%;background-color:transparent;color:var(--accent-ink);border-color:transparent;transform:translateY(-2px);box-shadow:0 10px 24px -12px color-mix(in srgb,var(--accent) 70%,transparent)}
-.cbtn:active{transform:translateY(0) scale(.98)}
 #theme{transition:border-color .25s ease,background .35s ease,color .25s ease,transform .3s ease,box-shadow .25s ease}
 #theme:hover{background:linear-gradient(120deg,var(--accent),#9a7bff);color:var(--accent-ink);border-color:transparent;transform:rotate(180deg)}
-.links a:not(.btn){background-image:linear-gradient(120deg,var(--accent),#9a7bff);background-size:0% 100%;background-repeat:no-repeat;background-position:left center;transition:background-size .4s ease,color .25s ease,border-color .25s ease,transform .2s ease}
-.links a:not(.btn):hover{background-size:100% 100%;background-color:transparent;color:var(--accent-ink);border-color:transparent;transform:translateY(-2px)}
-.links a:not(.btn):hover svg{fill:currentColor}
-@media (prefers-reduced-motion:reduce){.btn{animation:none}.btn::after{display:none}.btn:hover,.cbtn:hover,.links a:not(.btn):hover,#theme:hover{transform:none}.btn,.cbtn,.links a:not(.btn){transition:none}}
+@media (prefers-reduced-motion:reduce){.btn{animation:none}.btn::after{display:none}.btn:hover,#theme:hover{transform:none}.btn{transition:none}}
 /* --- 3d skills showcase --- */
 .stage{background:#101322;border:1px solid #262b45;border-radius:14px;overflow:hidden;color:#e8eaff;box-shadow:0 24px 60px -30px #000}
 .stage-bar{display:flex;align-items:center;gap:.45rem;padding:.75rem 1rem;background:#0b0e1b;border-bottom:1px solid #262b45}
@@ -202,9 +190,6 @@ pre{background:#20263a;border-radius:18px;border:1px solid rgba(255,255,255,.04)
 .facts li{background:var(--bg);border:none;border-radius:999px;box-shadow:var(--sh-sm)}
 .xp{border-top:none;background:var(--bg);border-radius:16px;box-shadow:var(--sh-sm);padding:1.1rem 1.2rem;transition:box-shadow .25s}
 .xp:hover{box-shadow:var(--sh-in)}
-.cbtn,.links a:not(.btn){background:var(--bg);background-image:none;border:none;border-radius:999px;box-shadow:var(--sh-sm);color:var(--ink);padding:.55rem 1.15rem}
-.cbtn{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,color .25s}
-.cbtn:hover,.links a:not(.btn):hover{background:var(--bg);background-image:none;border:none;color:var(--accent);transform:scale(1.06);box-shadow:var(--sh-in)}
 .stage{position:relative;background:#171c2e;border:none;border-radius:22px;box-shadow:12px 12px 30px var(--nd),-12px -12px 30px var(--nl)}
 .stage::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(58% 62% at 50% 42%,rgba(91,75,255,.26),transparent 72%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:auto,28px 28px,28px 28px;pointer-events:none}
 .stage::after{content:"";position:absolute;left:6%;right:6%;bottom:-30px;height:56px;border-radius:50%;background:radial-gradient(50% 100% at 50% 0%,color-mix(in srgb,var(--accent) 55%,transparent),transparent 72%);filter:blur(18px);opacity:.75;pointer-events:none;z-index:0}
@@ -214,7 +199,7 @@ pre{background:#20263a;border-radius:18px;border:1px solid rgba(255,255,255,.04)
 .deck-card.active{background:#222945;box-shadow:0 0 0 1px rgba(120,105,255,.5),0 24px 48px -20px rgba(91,75,255,.5)}
 .dbtn{background:#1d2338;border:none;box-shadow:4px 4px 10px rgba(0,0,0,.55),-4px -4px 10px rgba(46,52,74,.5);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background .25s}
 .dbtn:hover{background:#222945;border:none;box-shadow:inset 3px 3px 8px rgba(0,0,0,.55),inset -3px -3px 8px rgba(46,52,74,.5);transform:scale(1.12)}
-@media (prefers-reduced-motion:reduce){.btn:hover,.cbtn:hover,.links a:not(.btn):hover,#theme:hover,.dbtn:hover{transform:none}.btn,.cbtn,.dbtn,#theme{transition:none}}
+@media (prefers-reduced-motion:reduce){.btn:hover,#theme:hover,.dbtn:hover{transform:none}.btn,.dbtn,#theme{transition:none}}
 
 /* --- 3D portrait scene --- */
 .portrait{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:1;display:grid;place-items:center;perspective:900px;transform-style:preserve-3d}
@@ -459,9 +444,7 @@ footer{position:relative;overflow:hidden}
   <div class="cube3d" aria-hidden="true"><div class="box"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <h2>Let’s work together</h2>
   <p>I’m looking for a junior developer role.</p>
-  <a class="btn" href="mailto:debdoubiwalid@gmail.com">debdoubiwalid@gmail.com</a>
-  <div class="links"><button type="button" id="copy" class="cbtn">Copy email</button><a href="https://mail.google.com/mail/?view=cm&amp;to=debdoubiwalid@gmail.com" target="_blank" rel="noopener">Open in Gmail</a></div>
-  <p id="toast" role="status" class="copy" style="min-height:1.5em;margin:.75rem 0 0!important"></p>
+  <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;to=debdoubiwalid@gmail.com" target="_blank" rel="noopener">debdoubiwalid@gmail.com</a>
   <p class="copy">&copy; <span id="yr">2026</span> Walid Debdoubi · Rabat, Morocco</p>
 </footer>
 <script>
@@ -491,12 +474,6 @@ if("IntersectionObserver" in window){
   var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id)})})},{rootMargin:"-45% 0px -50% 0px"});
   ["about","show","work"].forEach(function(i){so.observe(d.getElementById(i))});
 }
-d.getElementById("copy").addEventListener("click",function(){
-  var e="debdoubiwalid@gmail.com",t=d.getElementById("toast");
-  function ok(){t.textContent="Email copied: "+e}
-  function no(){t.textContent="Copy failed, my email is "+e}
-  try{navigator.clipboard.writeText(e).then(ok,no)}catch(x){no()}
-});
 var typed=d.getElementById("typed");
 if(typed){
   var NAME="Walid Debdoubi",i=0,del=false,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -869,7 +846,7 @@ if (canvas && hero) {
   var hoverEl = null;
 
   function wrapTarget(el){
-    return el && el.closest ? el.closest("button,.btn,.cbtn") : null;
+    return el && el.closest ? el.closest("button,.btn") : null;
   }
   document.addEventListener("pointerover", function(e){
     var t = wrapTarget(e.target);
